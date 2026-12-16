@@ -17,7 +17,8 @@ define('DB_USER', getenv('TAISEER_DB_USER') ?: 'root');
 define('DB_PASS', getenv('TAISEER_DB_PASS') !== false ? getenv('TAISEER_DB_PASS') : '');
 
 // مسار الموقع داخل htdocs (المجلد اسمه taiseer → الرابط http://localhost/taiseer)
-define('BASE_URL', getenv('TAISEER_BASE') !== false ? getenv('TAISEER_BASE') : '/taiseer');
+// على Vercel الموقع في جذر النطاق مباشرة، فلا نحتاج /taiseer
+define('BASE_URL', getenv('TAISEER_BASE') !== false ? getenv('TAISEER_BASE') : (getenv('VERCEL') ? '' : '/taiseer'));
 
 define('APP_NAME', 'منصة تيسير');
 
