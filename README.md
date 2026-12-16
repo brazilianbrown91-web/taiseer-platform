@@ -98,3 +98,20 @@ taiseer/
 ---
 
 مشروع تخرج دبلوم البرمجة وعلوم الحاسب · جامعة أم القرى · 2025–2026
+
+---
+
+## النسخة المنشورة على الإنترنت
+
+- **الرابط:** https://taiseer-ten.vercel.app
+- **الاستضافة:** Vercel (تشغيل PHP عبر `vercel-php`، الموجّه في `api/index.php`، والإعداد في `vercel.json`)
+- **قاعدة البيانات:** PostgreSQL على Supabase (الملف `database/taiseer_postgres.sql`)
+- **الجلسات:** تُحفظ في جدول `sessions` لأن كل طلب على Vercel قد يعمل على خادم مختلف
+
+نفس الكود يعمل محلياً على XAMPP مع MySQL بدون أي تعديل، والفرق كله في متغيرات البيئة:
+
+| المتغير | المحلي (XAMPP) | المنشور (Vercel) |
+|---|---|---|
+| `TAISEER_DB_DRIVER` | `mysql` (افتراضي) | `pgsql` |
+| `TAISEER_DB_HOST` | `localhost` | خادم Supabase Pooler |
+| `TAISEER_SESSION_DRIVER` | `files` (افتراضي) | `db` |
